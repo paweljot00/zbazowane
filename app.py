@@ -5,29 +5,108 @@ import magazyn
 # Ustawienia strony
 st.set_page_config(page_title="Nowoczesny Magazyn Logistyczny", page_icon="📦", layout="centered")
 
-# --- Ustawienia motywów wizualnych ---
+# --- Konfiguracja Pełnych Motywów Strony (CSS) ---
 MOTYWY = {
-    "Forest Matcha 🌿": {"primary": "#2E7D32", "bg_header": "#E8F5E9", "emoji": "🌿"},
-    "Midnight Tech 💻": {"primary": "#1E88E5", "bg_header": "#E3F2FD", "emoji": "💻"},
-    "Cherry Delight 🍒": {"primary": "#C2185B", "bg_header": "#FCE4EC", "emoji": "🍒"},
-    "Warm Logistics 🪵": {"primary": "#E65100", "bg_header": "#FFF3E0", "emoji": "🪵"}
+    "Forest Matcha 🌿": {
+        "primary": "#2E7D32",
+        "bg_app": "#F1F8E9",
+        "bg_card": "#FFFFFF",
+        "text_main": "#1B5E20",
+        "text_muted": "#4E342E",
+        "border_color": "#C5E1A5",
+        "btn_bg": "#2E7D32",
+        "btn_text": "#FFFFFF",
+        "emoji": "🌿"
+    },
+    "Midnight Tech 💻": {
+        "primary": "#00E5FF",
+        "bg_app": "#0A192F",
+        "bg_card": "#172A45",
+        "text_main": "#F4F9FF",
+        "text_muted": "#8892B0",
+        "border_color": "#303C55",
+        "btn_bg": "#00E5FF",
+        "btn_text": "#0A192F",
+        "emoji": "💻"
+    },
+    "Cherry Delight 🍒": {
+        "primary": "#C2185B",
+        "bg_app": "#FFF0F5",
+        "bg_card": "#FFFFFF",
+        "text_main": "#880E4F",
+        "text_muted": "#4A148C",
+        "border_color": "#F8BBD0",
+        "btn_bg": "#C2185B",
+        "btn_text": "#FFFFFF",
+        "emoji": "🍒"
+    },
+    "Warm Logistics 🪵": {
+        "primary": "#FF6F00",
+        "bg_app": "#FFF8E1",
+        "bg_card": "#FFFFFF",
+        "text_main": "#5D4037",
+        "text_muted": "#3E2723",
+        "border_color": "#FFE082",
+        "btn_bg": "#FF6F00",
+        "btn_text": "#FFFFFF",
+        "emoji": "🪵"
+    }
 }
 
-# Panel boczny - personalizacja i motywy
-st.sidebar.header("🎨 Wybór Motywu")
-wybrany_motyw = st.sidebar.selectbox("Wybierz styl aplikacji:", list(MOTYWY.keys()))
+# Panel boczny - konfiguracja
+st.sidebar.header("🎨 Motyw i Styl")
+wybrany_motyw = st.sidebar.selectbox("Wybierz styl całej strony:", list(MOTYWY.keys()))
 styl = MOTYWY[wybrany_motyw]
 
 st.sidebar.markdown("--- ")
-st.sidebar.header("⚙️ Parametry Logistyczne")
+st.sidebar.header("⚙️ Parametry Magazynu")
 prog_ostrzezenia = st.sidebar.slider("Próg niskiego zapasu (szt.):", min_value=2, max_value=20, value=8, step=1)
 
-# Nagłówek aplikacji z dopasowanym tłem motywu
+# --- Wstrzykiwanie dynamicznego stylu CSS na całą stronę ---
+css_modyfikacja = f"""
+<style>
+    /* Tło całej aplikacji */
+    .stApp {{
+        background-color: {styl['bg_app']} !important;
+    }}
+    
+    /* Kolory nagłówków i zwykłych tekstów */
+    h1, h2, h3, p, span, label, .stMarkdown {{
+        color: {styl['text_main']} !important;
+    }}
+    
+    /* Stylizacja kontenerów, kart oraz formularzy */
+    div[data-testid="stForm"], .stDataFrame, div[data-testid="metric-container"] {{
+        background-color: {styl['bg_card']} !important;
+        border: 2px solid {styl['border_color']} !important;
+        border-radius: 12px !important;
+        padding: 20px !important;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05) !important;
+    }}
+    
+    /* Dostosowanie przycisków formularza */
+    button[kind="primaryFormSubmit"] {{
+        background-color: {styl['btn_bg']} !important;
+        color: {styl['btn_text']} !important;
+        border: none !important;
+        font-weight: bold !important;
+        border-radius: 8px !important;
+        transition: transform 0.2s !important;
+    }}
+    
+    button[kind="primaryFormSubmit"]:hover {{
+        transform: scale(1.02) !important;
+    }}
+</style>
+"""
+st.markdown(css_modyfikacja, unsafe_allow_html=True)
+
+# Nagłówek wizualny
 st.markdown(
-    f"<div style=\"background-color: {styl['bg_header']}; padding: 20px; border-radius: 10px; border-left: 8px solid {styl['primary']};\">"
-    f"<h1 style=\"color: #111111; margin: 0;\">{styl['emoji']} System Magazynowy</h1>"
-    f"<p style=\"color: #555555; margin: 5px 0 0 0; font-size: 1.1em;\">Wersja ulepszona z motywami i zarządzaniem progowym zapasów</p>"
-    f"</div>", 
+    f"<div style='background-color: {styl['bg_card']}; padding: 20px; border-radius: 12px; border: 2px solid {styl['border_color']}; border-left: 8px solid {styl['primary']};'>"
+    f"<h1 style='color: {styl['text_main']}; margin:0;'>{styl['emoji']} Nowoczesny System Magazynowy</h1>"
+    f"<p style='color: {styl['text_muted']}; margin: 5px 0 0 0; font-size: 1.1em;'>Całkowicie spersonalizowany widok logistyczny</p>"
+    f"</div>",
     unsafe_allow_html=True
 )
 
@@ -77,12 +156,12 @@ with col_szukaj:
     szukana_fraza = st.text_input("🔍 Wyszukaj produkt:", "")
 with col_filtr:
     filtr_stanu = st.selectbox(
-        "Filter dostępności:", 
+        "Filter dostępności:",
         ["Wszystkie", "Dostępne (>0)", "Do pilnego zamówienia (0)", f"Mało zapasów (< {prog_ostrzezenia})"]
     )
 with col_sort:
     opcja_sortowania = st.selectbox(
-        "Sortowanie:", 
+        "Sortowanie:",
         ["Domyślne", "Nazwa (A-Z)", "Stan (rosnąco)", "Stan (malejąco)"]
     )
 
@@ -130,5 +209,4 @@ if not st.session_state["towary"].empty:
     st.write("")
     st.subheader("📈 Wizualizacja Poziomów Zapasów")
     chart_df = st.session_state["towary"].set_index("nazwa")
-    # Wykres przyjmuje wiodący kolor z wybranego motywu
     st.bar_chart(chart_df["liczba"], color=styl["primary"])
