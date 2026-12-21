@@ -59,4 +59,3 @@ with col2:
     st.metric("Unikalne pozycje", statystyki["unikalne_pozycje"])
 with col3:
     st.metric("Pozycje z zerowym stanem", statystyki["brak_na_stanie"])
-\"\""
