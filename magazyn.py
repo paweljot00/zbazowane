@@ -1,4 +1,3 @@
-magazyn_py_code = """import pandas as pd
 import random
 
 def generuj_towary(seed=42):
