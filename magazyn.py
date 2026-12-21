@@ -16,30 +16,20 @@ def generuj_towary(seed=42):
         "klawiatura mechaniczna"
     ]
 
-    # Inicjalizacja losowości ze stałym seedem
     rng = random.Random(seed)
-
     dane = []
     for towar in asortyment:
-        # Losowa liczba początkowa sztuk od 5 do 50
         liczba = rng.randint(5, 50)
         dane.append({"nazwa": towar, "liczba": int(liczba)})
 
     return pd.DataFrame(dane)
 
 def przyjecie(df, nazwa, n):
-    """
-    Przyjmuje towar do magazynu. Zwiększa ilość istniejącego produktu
-    lub dopisuje nowy produkt na końcu ramki danych za pomocą pd.concat().
-    Zwraca nową kopię DataFrame.
-    """
     if n <= 0:
         raise ValueError("Ilość przyjmowanego towaru musi być większa od zera.")
 
     nowe_df = df.copy()
     nazwa_znormalizowana = nazwa.strip().lower()
-
-    # Sprawdzamy, czy towar już istnieje
     maska = nowe_df["nazwa"].str.lower() == nazwa_znormalizowana
 
     if maska.any():
@@ -53,17 +43,11 @@ def przyjecie(df, nazwa, n):
     return nowe_df
 
 def wydanie(df, nazwa, n):
-    """
-    Wydaje towar z magazynu. Zmniejsza jego ilość o podaną wartość.
-    Zgłasza ValueError, jeżeli towaru nie ma lub brak jest wystarczającej ilości.
-    Zwraca nową kopię DataFrame.
-    """
     if n <= 0:
         raise ValueError("Ilość wydawanego towaru musi być większa od zera.")
 
     nowe_df = df.copy()
     nazwa_znormalizowana = nazwa.strip().lower()
-
     maska = nowe_df["nazwa"].str.lower() == nazwa_znormalizowana
 
     if not maska.any():
@@ -80,16 +64,13 @@ def wydanie(df, nazwa, n):
 
     return nowe_df
 
-def pobierz_podsumowanie_magazynu(df):
-    """
-    Oblicza sumaryczne wskaźniki magazynowe.
-    """
+def pobierz_podsumowanie_magazynu(df, prog_ostrzegawczy=5):
     total_sztuk = int(df["liczba"].sum())
     unikalne_pozycje = int(df["nazwa"].nunique())
     brak_na_stanie = int((df["liczba"] == 0).sum())
     
-    # Nowość: Towary, których zapas kończy się (od 1 do 5 sztuk)
-    niski_stan = int(((df["liczba"] > 0) & (df["liczba"] < 5)).sum())
+    # Dynamicznie obliczany niski stan na podstawie zdefiniowanego progu
+    niski_stan = int(((df["liczba"] > 0) & (df["liczba"] < prog_ostrzegawczy)).sum())
     
     return {
         "suma_towarow": total_sztuk,
