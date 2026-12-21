@@ -4,6 +4,7 @@ import random
 def generuj_towary(seed=42):
     """
     Generuje początkową ramkę danych z towarami przy użyciu określonego ziarna losowości.
+    Zapewnia to powtarzalność danych przy każdym uruchomieniu.
     """
     asortyment = [
         "matcha latte",
@@ -25,7 +26,9 @@ def generuj_towary(seed=42):
 
 def przyjecie(df, nazwa, n):
     """
-    Przyjmuje towar do magazynu. Zwiększa ilość lub dopisuje nowy produkt.
+    Przyjmuje towar do magazynu. Zwiększa ilość istniejącego produktu
+    lub dopisuje nowy produkt na końcu ramki danych za pomocą pd.concat().
+    Zwraca nową kopię DataFrame.
     """
     if n <= 0:
         raise ValueError("Ilość przyjmowanego towaru musi być większa od zera.")
@@ -46,7 +49,9 @@ def przyjecie(df, nazwa, n):
 
 def wydanie(df, nazwa, n):
     """
-    Wydaje towar z magazynu. Zmniejsza ilość produktu.
+    Wydaje towar z magazynu. Zmniejsza jego ilość o podaną wartość.
+    Zgłasza ValueError, jeżeli towaru nie ma lub brak jest wystarczającej ilości.
+    Zwraca nową kopię DataFrame.
     """
     if n <= 0:
         raise ValueError("Ilość wydawanego towaru musi być większa od zera.")
@@ -62,7 +67,7 @@ def wydanie(df, nazwa, n):
     stan_obecny = nowe_df.at[indeks, "liczba"]
 
     if stan_obecny < n:
-        raise ValueError(f"Niewystarczająca ilość towaru. Chcesz wydać {n} szt., a jest tylko {stan_obecny} szt.")
+        raise ValueError(f"Niewystarczająca ilość towaru. Chcesz wydać {n} szt., a w magazynie jest tylko {stan_obecny} szt.")
 
     nowy_stan = stan_obecny - n
     nowe_df.loc[indeks, "liczba"] = int(nowy_stan)
