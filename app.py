@@ -17,7 +17,7 @@ with st.form(key="operacja_magazynowa"):
     nazwa_towaru = st.text_input("Nazwa towaru:", placeholder="np. matcha latte")
     ilosc_sztuk = st.number_input("Ilość (sztuki):", min_value=1, value=1, step=1)
     typ_operacji = st.selectbox("Wybierz typ operacji:", ["Przyjęcie towaru", "Wydanie towaru"])
-    
+
     potwierdz = st.form_submit_button(label="Wykonaj")
 
 # Obsługa zgłoszenia formularza
@@ -28,15 +28,15 @@ if potwierdz:
         try:
             if typ_operacji == "Przyjęcie towaru":
                 st.session_state["towary"] = magazyn.przyjecie(
-                    st.session_state["towary"], 
-                    nazwa_towaru, 
+                    st.session_state["towary"],
+                    nazwa_towaru,
                     ilosc_sztuk
                 )
                 st.success(f"Pomyślnie przyjęto {ilosc_sztuk} szt. towaru: \"{nazwa_towaru}\"")
             elif typ_operacji == "Wydanie towaru":
                 st.session_state["towary"] = magazyn.wydanie(
-                    st.session_state["towary"], 
-                    nazwa_towaru, 
+                    st.session_state["towary"],
+                    nazwa_towaru,
                     ilosc_sztuk
                 )
                 st.success(f"Pomyślnie wydano {ilosc_sztuk} szt. towaru: \"{nazwa_towaru}\"")
@@ -59,3 +59,4 @@ with col2:
     st.metric("Unikalne pozycje", statystyki["unikalne_pozycje"])
 with col3:
     st.metric("Pozycje z zerowym stanem", statystyki["brak_na_stanie"])
+"""
