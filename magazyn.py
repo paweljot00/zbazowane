@@ -4,7 +4,6 @@ import random
 def generuj_towary(seed=42):
     """
     Generuje początkową ramkę danych z towarami przy użyciu określonego ziarna losowości.
-    Zapewnia to powtarzalność danych przy każdym uruchomieniu.
     """
     asortyment = [
         "matcha latte",
@@ -25,6 +24,9 @@ def generuj_towary(seed=42):
     return pd.DataFrame(dane)
 
 def przyjecie(df, nazwa, n):
+    """
+    Przyjmuje towar do magazynu. Zwiększa ilość lub dopisuje nowy produkt.
+    """
     if n <= 0:
         raise ValueError("Ilość przyjmowanego towaru musi być większa od zera.")
 
@@ -43,6 +45,9 @@ def przyjecie(df, nazwa, n):
     return nowe_df
 
 def wydanie(df, nazwa, n):
+    """
+    Wydaje towar z magazynu. Zmniejsza ilość produktu.
+    """
     if n <= 0:
         raise ValueError("Ilość wydawanego towaru musi być większa od zera.")
 
@@ -57,24 +62,22 @@ def wydanie(df, nazwa, n):
     stan_obecny = nowe_df.at[indeks, "liczba"]
 
     if stan_obecny < n:
-        raise ValueError(f"Niewystarczająca ilość towaru. Chcesz wydać {n} szt., a w magazynie jest tylko {stan_obecny} szt.")
+        raise ValueError(f"Niewystarczająca ilość towaru. Chcesz wydać {n} szt., a jest tylko {stan_obecny} szt.")
 
     nowy_stan = stan_obecny - n
     nowe_df.loc[indeks, "liczba"] = int(nowy_stan)
 
     return nowe_df
 
-def pobierz_podsumowanie_magazynu(df, prog_ostrzegawczy=5):
+def pobierz_podsumowanie_magazynu(df):
+    """
+    Oblicza sumaryczne wskaźniki magazynowe.
+    """
     total_sztuk = int(df["liczba"].sum())
     unikalne_pozycje = int(df["nazwa"].nunique())
     brak_na_stanie = int((df["liczba"] == 0).sum())
-    
-    # Dynamicznie obliczany niski stan na podstawie zdefiniowanego progu
-    niski_stan = int(((df["liczba"] > 0) & (df["liczba"] < prog_ostrzegawczy)).sum())
-    
     return {
         "suma_towarow": total_sztuk,
         "unikalne_pozycje": unikalne_pozycje,
-        "brak_na_stanie": brak_na_stanie,
-        "niski_stan": niski_stan
+        "brak_na_stanie": brak_na_stanie
     }
