@@ -87,8 +87,13 @@ def pobierz_podsumowanie_magazynu(df):
     total_sztuk = int(df["liczba"].sum())
     unikalne_pozycje = int(df["nazwa"].nunique())
     brak_na_stanie = int((df["liczba"] == 0).sum())
+    
+    # Nowość: Towary, których zapas kończy się (od 1 do 5 sztuk)
+    niski_stan = int(((df["liczba"] > 0) & (df["liczba"] < 5)).sum())
+    
     return {
         "suma_towarow": total_sztuk,
         "unikalne_pozycje": unikalne_pozycje,
-        "brak_na_stanie": brak_na_stanie
+        "brak_na_stanie": brak_na_stanie,
+        "niski_stan": niski_stan
     }
