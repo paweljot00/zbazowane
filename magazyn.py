@@ -99,7 +99,3 @@ def pobierz_podsumowanie_magazynu(df):
     }
 \"\""
 
-with open('magazyn.py', 'w', encoding='utf-8') as f:
-    f.write(magazyn_py_code)
-
-print("Zapisano plik magazyn.py!")
